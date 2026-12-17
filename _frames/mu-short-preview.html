@@ -1,0 +1,49 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'sha256-HJBLs3j2t/JKZzeOvpmt79tMiIyie824Yo3EvWx2UdI=' 'sha256-ltaBkp4EvY+8qYRCAKJU37pfbVh4vkF2bl+KzD7PeWc='; "><meta name="viewport" content="width=device-width, initial-scale=1"><title>Műszaki árajánlatkérés</title><style>body{display:flow-root;margin:0;font:16px/1.5 Arial,sans-serif}input,select,textarea,img,table{box-sizing:border-box;max-width:100%}</style></head><body><style>
+.mu-form{--mu-quote:#ce472c;--mu-quote-hover:#ab371f;--mu-secondary:#12765f;--mu-secondary-hover:#0d5f4c;font:15px/1.55 Arial,sans-serif;background:#fff;color:#15365b;overflow-wrap:anywhere;box-sizing:border-box;padding:4px}
+.mu-form *{box-sizing:border-box;min-width:0}
+.mu-form h2{margin:0 0 12px;font-size:23px;line-height:1.24}
+.mu-form p{margin:0 0 15px}
+.mu-form .notice{font-size:14px;background:#eff4f9;color:#214b6c;padding:9px 13px;border-radius:4px}
+.mu-form a{color:inherit;text-underline-offset:3px}
+.mu-form .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 18px;margin:0 0 18px}
+.mu-form .wide{grid-column:1/-1;margin:0}
+.mu-form label,.mu-form fieldset,.mu-form summary{font-weight:600;font-size:14px}
+.mu-form .check{font-weight:400}
+.mu-form span{display:block;margin-bottom:6px}
+.mu-form input:not([type=checkbox]),.mu-form textarea,.mu-form select{display:block;width:100%;height:44px;border:1px solid #8799aa;border-radius:4px;background:#f7f9fb;color:inherit;padding:9px;font:400 16px/1.45 Arial,sans-serif}
+.mu-form textarea{resize:vertical;min-height:110px}
+.mu-form input[type=checkbox]{width:17px;height:17px;margin:0 9px 0 0;vertical-align:middle;accent-color:#15365b}
+.mu-form :focus-visible{outline:2px solid #15365b;outline-offset:2px}
+.mu-form button,.mu-form summary{cursor:pointer;background:var(--mu-secondary);color:white;padding:11px 17px;border:none;border-radius:5px;width:fit-content;max-width:100%;font:600 14px/1.6 Arial,sans-serif;transition:background .15s}
+.mu-form button:enabled:hover,.mu-form summary:hover{background:var(--mu-secondary-hover)}
+.mu-form button[data-remove]{background:#50667a}
+.mu-form button[data-remove]:hover{background:#354a60}
+.mu-form .mu-quote-submit{background:var(--mu-quote)}
+.mu-form button:disabled{cursor:not-allowed;outline:1px dashed white;outline-offset:-4px}
+.mu-form details{margin:0 0 17px}
+.mu-form details[open] summary{margin-bottom:20px}
+.mu-form fieldset{margin:15px 0;padding:16px;border:1px solid #c8d6e0;border-radius:6px}
+.mu-form h3{margin:13px 0 8px}
+.mu-form .check a{display:inline-block;margin-left:4px}
+.mu-form .check label{font-weight:400}
+.mu-form .list:empty{display:none}
+@media(max-width:600px){.mu-form .fields{grid-template-columns:minmax(0,1fr)}}
+</style><form class="mu-form" autocomplete="off"><h2>Műszaki árajánlatkérés</h2><p class="notice">Előnézet. A beküldés csak az éles weboldalon érhető el.</p><p>Adja meg elérhetőségét és az eszköz helyét.</p><div class="fields"><label><span>Név *</span><input type="text" name="contact_name" required maxLength="120"></label><label><span>E-mail-cím *</span><input type="email" name="email" required maxLength="100"></label><label><span>Telefonszám *</span><input type="tel" name="telephone" required maxLength="50"></label><label><span>Ügyfél típusa *</span><select name="customer_type" required><option value="">Válasszon…</option><option selected>Cég</option><option>Magánszemély</option></select></label><label><span>Cég neve</span><input type="text" name="company_name" maxLength="150"></label><label><span>Értékbecslés célja *</span><select name="valuation_purpose" required><option value="">Válasszon…</option><option>Adásvétel, ármeghatározás</option><option>Banki hitelbiztosítási érték</option><option>Vagyonmegosztás, öröklés</option><option>Apport. céges vagyonértékelés</option><option>Peres igazságügyi szakértői eljárás</option><option>NAV/Önk./egyéb hivatalos</option><option>Bérleti díj megállapítás</option><option>Biztosítási érték</option><option>Egyéb esetben</option></select></label><label><span>Eszköz neve</span><input type="text" name="equipment_name" maxLength="191"></label><label><span>Eszköz típusa</span><select name="equipment_type"><option value="">Válasszon…</option><option>Tehergépjármű</option><option>Munka gépek</option><option>Faipari gépek</option><option>Fémmegmunkáló szerszámgépek:</option><option>Műanyagipari gép</option><option>Építőipari gépek</option><option>Mezőgazdasági gép</option><option>Orvosi gépek</option><option>Raktár készletek</option><option>Egyéb eszközök, berendezések</option></select></label><label><span>Irányítószám *</span><input type="text" name="inspection_postal_code" required maxLength="15"></label><label><span>Vármegye *</span><select name="inspection_county" required><option value="">Válasszon…</option><option selected>Budapest</option><option>Bács-Kiskun</option><option>Baranya</option><option>Békés</option><option>Borsod-Abaúj-Zemplén</option><option>Csongrád-Csanád</option><option>Fejér</option><option>Győr-Moson-Sopron</option><option>Hajdú-Bihar</option><option>Heves</option><option>Jász-Nagykun-Szolnok</option><option>Komárom-Esztergom</option><option>Nógrád</option><option>Pest</option><option>Somogy</option><option>Szabolcs-Szatmár-Bereg</option><option>Tolna</option><option>Vas</option><option>Veszprém</option><option>Zala</option></select></label><label><span>Város *</span><input type="text" name="inspection_city" required maxLength="100"></label><label><span>Utca, házszám *</span><input type="text" name="inspection_street" required maxLength="150"></label><div class="check wide"><label><input type="checkbox" name="privacy_consent" required>Elolvastam és elfogadom az adatkezelési tájékoztatót. *</label> <a href="/muszaki-bemutato/adatkezelesi-tajekoztato/" target="_blank" rel="noopener noreferrer">Adatkezelési tájékoztató</a></div></div><button type="submit" disabled class="mu-quote-submit">Ajánlatkérés elküldése</button></form><script>(function resize(){
+  new ResizeObserver(()=>parent.postMessage({type:'technical-height',height:document.body.offsetHeight},'*')).observe(document.body);
+  window.addEventListener('error',event=>{
+    if(event.target instanceof HTMLScriptElement)parent.postMessage({type:'technical-error'},'*');
+  },true);
+})();</script><script>(function previewBehavior(){
+  document.addEventListener('submit',event=>event.preventDefault());
+  for(const add of document.querySelectorAll('[data-add]')){
+    const list=add.previousElementSibling;
+    add.onclick=()=>{
+      if(list.childElementCount>=Number(add.dataset.add))return;
+      const item=add.nextElementSibling.content.firstElementChild.cloneNode(true);
+      item.querySelector('[data-remove]').onclick=()=>{item.remove();add.disabled=false;add.focus();};
+      list.append(item);
+      add.disabled=list.childElementCount>=Number(add.dataset.add);
+      item.querySelector('input').focus();
+    };
+  }
+})();</script></body></html>
