@@ -1,8 +1,7 @@
 const root='/muszaki-bemutato/';
 for(const frame of document.querySelectorAll('iframe[data-technical-form]')){
   const kind=frame.dataset.technicalForm;
-  const height={short:770,quote:1260,newsletter:510}[kind];
-  if(!height)continue;
+  if(!['short','quote','newsletter'].includes(kind))continue;
   const section=frame.closest('.mu-embed');
   const gate=section.querySelector('.mu-news-gate');
   const toggle=gate?.querySelector('button');
@@ -13,7 +12,10 @@ for(const frame of document.querySelectorAll('iframe[data-technical-form]')){
       toggle.textContent=show?'Űrlap bezárása':'Űrlap betöltése';
     }
     if(show)frame.src=root+'_frames/mu-'+kind+'-preview.html';
-    else frame.removeAttribute('src');
+    else{
+      frame.removeAttribute('src');
+      frame.removeAttribute('height');
+    }
   };
   window.addEventListener('message',event=>{
     if(event.source!==frame.contentWindow||event.origin!=='null'||frame.hidden)return;
@@ -21,7 +23,6 @@ for(const frame of document.querySelectorAll('iframe[data-technical-form]')){
     if(d?.type==='technical-height'&&Number.isFinite(d.height)&&d.height>0)
       frame.height=String(Math.min(16000,Math.ceil(d.height)+2));
   });
-  frame.height=String(height);
   if(gate){gate.hidden=false;toggle.onclick=()=>open(frame.hidden);}
   else open(true);
 }

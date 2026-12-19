@@ -1,4 +1,4 @@
-<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'sha256-HJBLs3j2t/JKZzeOvpmt79tMiIyie824Yo3EvWx2UdI=' 'sha256-ltaBkp4EvY+8qYRCAKJU37pfbVh4vkF2bl+KzD7PeWc='; "><meta name="viewport" content="width=device-width, initial-scale=1"><title>Könyvigénylés</title><style>body{display:flow-root;margin:0;font:16px/1.5 Arial,sans-serif}input,select,textarea,img,table{box-sizing:border-box;max-width:100%}</style></head><body><style>
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'sha256-KBrOf54sHc8XGb9bdXOVyqtBBMP04KCOqMT0grLE3z0=' 'sha256-ltaBkp4EvY+8qYRCAKJU37pfbVh4vkF2bl+KzD7PeWc='; "><meta name="viewport" content="width=device-width, initial-scale=1"><title>Könyvigénylés</title><style>body{display:flow-root;margin:0;font:16px/1.5 Arial,sans-serif}input,select,textarea,img,table{box-sizing:border-box;max-width:100%}</style></head><body><style>
 .mu-form{--mu-quote:#ce472c;--mu-quote-hover:#ab371f;--mu-secondary:#12765f;--mu-secondary-hover:#0d5f4c;font:15px/1.55 Arial,sans-serif;background:#fff;color:#15365b;overflow-wrap:anywhere;box-sizing:border-box;padding:4px}
 .mu-form *{box-sizing:border-box;min-width:0}
 .mu-form h2{margin:0 0 12px;font-size:23px;line-height:1.24}
@@ -29,7 +29,12 @@
 .mu-form .list:empty{display:none}
 @media(max-width:600px){.mu-form .fields{grid-template-columns:minmax(0,1fr)}}
 </style><form class="mu-form" autocomplete="off"><h2>Műszaki értékbecslés</h2><p class="notice">Előnézet. A beküldés csak az éles weboldalon érhető el.</p><p>Könyvigénylés és feliratkozás az értesítőre.</p><div class="fields"><label><span>Név</span><input type="text" name="f_52"></label><label><span>E-mail cím</span><input type="email" name="subscr"></label><label><span>E-mail cím újra</span><input type="email" name="subscr2"></label><div class="check wide"><label><input type="checkbox" name="f_53[]" required>Elfogadom az adatvédelmi szabályzatot. *</label></div><div class="check wide"><label><input type="checkbox" name="f_54[]" required>Hozzájárulok tájékoztató célú e-mailek fogadásához. *</label></div></div><button type="submit" disabled>Kérem a tippeket!</button></form><script>(function resize(){
-  new ResizeObserver(()=>parent.postMessage({type:'technical-height',height:document.body.offsetHeight},'*')).observe(document.body);
+  new ResizeObserver(()=>{
+    // Betöltéskor a szolgáltató először csak egy keskeny folyamatjelzőt ad.
+    // Annak magasságára ne csukjuk össze az űrlap előre lefoglalt helyét.
+    if(document.querySelector('[data-retkoz-form-host]')?.shadowRoot?.querySelector('.rf-loading'))return;
+    parent.postMessage({type:'technical-height',height:document.body.offsetHeight},'*');
+  }).observe(document.body);
   window.addEventListener('error',event=>{
     if(event.target instanceof HTMLScriptElement)parent.postMessage({type:'technical-error'},'*');
   },true);
