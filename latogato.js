@@ -15,8 +15,6 @@ if(directory){
     }
   }
 }
-const date=$('.topbar time');
-if(date)date.textContent=new Intl.DateTimeFormat('hu-HU',{dateStyle:'full',timeZone:'Europe/Budapest'}).format(new Date());
 const desktop=matchMedia('(min-width:1081px)');
 const motion=matchMedia('(prefers-reduced-motion:no-preference)');
 const controls='.site-header button[aria-controls]';
@@ -133,58 +131,79 @@ each('.read-review',button=>{
   button.onclick=()=>{
     const closed=text.classList.toggle('clamped');
     button.setAttribute('aria-expanded',String(!closed));
-    button.textContent=closed?'Olvass tovább':'Kevesebb';
+    button.textContent=closed?'Teljes vélemény':'Kevesebb';
   };
 });
-each('.more-reviews',button=>{
-  const rest=document.getElementById(button.getAttribute('aria-controls'));
-  const label=button.textContent;
-  rest.hidden=true;
-  button.hidden=false;
-  button.onclick=()=>{
-    rest.hidden=!rest.hidden;
-    button.setAttribute('aria-expanded',String(!rest.hidden));
-    button.textContent=rest.hidden?label:'Kevesebb vélemény';
+const lift=$('.back-top');
+if(lift){
+  const update=()=>{lift.hidden=scrollY<420;};
+  update();
+  addEventListener('scroll',update,{passive:true});
+  lift.onclick=ev=>{
+    ev.preventDefault();
+    document.body.focus({preventScroll:true});
+    scrollTo({top:0,behavior:motion.matches?'smooth':'instant'});
   };
-});
+}
 
 const banner=$('[data-cookie-banner]');
-const key='mu-video-choice-v1';
-let choice;
-try{choice=localStorage.getItem(key);}catch{}
 const video=$('[data-video]');
-function apply(){
-  if(!video)return;
-  video.querySelector('span b').textContent=choice==='accept'?'Videó lejátszása':'Lejátszás a YouTube engedélyezésével';
-  if(choice!=='accept'){
-    video.parentElement.querySelector('iframe')?.remove();
-    video.hidden=false;
+const key='mu-demo-video-v1';
+let choice;
+function readChoice(){
+  try{
+    const c=JSON.parse(localStorage.getItem(key));
+    if(c?.expires>Date.now()&&
+      typeof c.video==='boolean')return c;
+  }catch{}
+}
+function apply(next){
+  choice=next;
+  if(video){
+    video.querySelector('span b').textContent=choice?.video?'Videó lejátszása':'Lejátszás a YouTube engedélyezésével';
+    if(!choice?.video){
+      video.parentElement.querySelector('iframe')?.remove();
+      video.hidden=false;
+    }
   }
 }
-apply();
-if(video){
-  banner.hidden=!!choice;
-  video.addEventListener('click',()=>{
-    const frame=document.createElement('iframe');
-    frame.title='Műszaki értékbecslés';
-    frame.allow='autoplay; fullscreen';
-    frame.referrerPolicy='strict-origin-when-cross-origin';
-    frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(video.dataset.video)+'?autoplay=1';
-    video.hidden=true;
-    video.after(frame);
-    banner.hidden=true;
-  });
+function options(){
+  banner.querySelector('[name=video]').checked=!!choice?.video;
 }
-$('[data-settings]')?.addEventListener('click',()=>{
-  banner.hidden=false;
-  banner.querySelector('button').focus();
+if(banner){
+  apply(readChoice());
+  options();
+  banner.hidden=!!choice;
+  $('[data-settings]')?.addEventListener('click',()=>{
+    options();
+    banner.hidden=false;
+    banner.querySelector('summary').focus();
+  });
+  each('[data-choice]',b=>b.addEventListener('click',()=>{
+    const enabled=name=>b.dataset.choice==='accept'||b.dataset.choice==='save'&&banner.querySelector('[name='+name+']').checked;
+    const next={video:enabled('video'),expires:Date.now()+180*86400000};
+    try{localStorage.setItem(key,JSON.stringify(next));}catch{}
+    banner.hidden=true;
+    apply(next);
+  }));
+  function refresh(){
+    apply(readChoice());
+    if(!choice)banner.hidden=false;
+    options();
+  }
+  addEventListener('storage',e=>{if(e.key===key||e.key===null)refresh();});
+  addEventListener('pageshow',e=>{if(e.persisted)refresh();});
+}
+video?.addEventListener('click',()=>{
+  const frame=document.createElement('iframe');
+  frame.title='Műszaki értékbecslés';
+  frame.allow='autoplay; fullscreen';
+  frame.referrerPolicy='strict-origin-when-cross-origin';
+  frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(video.dataset.video)+'?autoplay=1';
+  video.hidden=true;
+  video.after(frame);
 });
-each('[data-choice]',b=>b.addEventListener('click',()=>{
-  choice=b.dataset.choice;
-  try{localStorage.setItem(key,choice);}catch{}
-  apply();
-  banner.hidden=true;
-}));
+
 if(motion.matches&&'IntersectionObserver' in window){
   const observer=new IntersectionObserver(entries=>{
     for(const entry of entries){

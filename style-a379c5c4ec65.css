@@ -89,7 +89,7 @@ svg{vertical-align:middle;flex-shrink:0}
 .topbar a:not(.brand){gap:9px;font-size:14px;color:var(--navy);font-weight:500}
 .topbar a:hover{text-decoration:underline}
 .topbar svg{color:var(--blue);width:18px}
-.topbar time{margin-left:auto;font-size:13px;color:#516178}
+.topbar .brand{margin-right:auto}
 .brand img{width:156px}
 .nav-bar{position:relative;background:var(--blue);color:white;box-shadow:0 3px 12px #1126421c}
 .nav-bar .wrap{height:58px;justify-content:center;gap:clamp(12px,1.9vw,28px)}
@@ -293,137 +293,173 @@ dialog::backdrop{background:#051727b5}
  .copy dl{display:block}
  .copy dl dt,.copy dl dd{padding:10px}
 }
-/* Az ajánlatkérés, a kampány és a könyvigénylés közös ritmusa. */
-.inq-grid{
- display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
- gap:clamp(36px,6vw,92px);align-items:start;padding-block:var(--pad)
+
+/* A lift a csevegő fölött kap helyet, mobilon a menübe kerülő ikon helyén. */
+.back-top{position:fixed;right:24px;bottom:92px;display:grid;place-items:center;z-index:39;
+ width:46px;height:46px;border-radius:50%;background:var(--blue);color:white;box-shadow:0 4px 16px #132e5038}
+.back-top svg{width:24px;height:24px;transform:rotate(180deg)}
+.back-top:hover{background:var(--blue-hover);color:white}
+body:has([aria-controls=menu][aria-expanded=true]) .back-top{display:none}
+[data-cookie-banner]{max-height:calc(100dvh - 40px);overflow:auto;overscroll-behavior:contain}
+[data-cookie-banner] summary{font-weight:600;color:var(--blue);padding-block:6px}
+[data-cookie-banner] label{display:flex;align-items:flex-start;gap:8px;cursor:pointer;padding-block:6px}
+[data-cookie-banner] input{flex:none;width:18px;height:18px;accent-color:var(--blue);margin:2px 0}
+[data-choice=save]{width:100%;margin:6px 0 12px}
+.cookie-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.cookie-actions button{margin:0;line-height:1.35}
+.thanks{padding-block:clamp(72px,12vw,180px);margin:auto;text-align:center;max-width:760px;text-wrap:balance}
+.thanks h1:before{content:'';display:block;margin:0 auto 24px;width:50px;border-top:3px solid var(--orange)}
+.thanks p{font-size:clamp(16px,1.4vw,20px);margin-bottom:28px}
+.contact-form [role=alert]{color:#8f2f10;background:#fff2eb;padding:12px}
+@media(max-width:1080px){
+ .back-top{right:14px;bottom:80px;width:44px;height:44px}
+ body:has(.site-header) .back-top{bottom:max(14px,env(safe-area-inset-bottom))}
+ body:has([data-cookie-banner]:not([hidden]),input:focus,textarea:focus) .back-top{display:none}
 }
-.inq-process h2::before,.inq-address h2::before,.inq-proof h2::before,.inq-faq h2::before{
- content:"";display:block;width:46px;height:3px;background:var(--orange);margin-bottom:20px
+.mu-blog>.wrap,.mu-post,.mu-related.wrap{padding-bottom:var(--pad)}
+.mu-blog h1 small{display:block;font:500 16px/1.6 var(--sans);letter-spacing:normal;margin-top:.75em}
+.mu-related>h2::after{content:"";display:block;width:52px;height:3px;margin-top:18px;background:var(--orange)}
+.mu-blog>.wrap>p{max-width:740px;margin:2.5rem auto 0}
+.mu-blog-back,.mu-blog .pages,.post-grid .read-on,.mu-post .tag-list,.mu-post .post-date{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mu-blog-back{width:fit-content;font-weight:600;text-decoration:none;color:white;font-size:.92rem;margin-bottom:18px}
+.mu-journal .mu-blog-back{margin-inline:auto}
+.mu-blog-back svg{transform:rotate(180deg);color:#ffa375}
+.mu-blog-back:hover{color:white;text-decoration:underline}
+.post-grid{display:grid;min-width:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,34px);text-align:left}
+.post-grid article{isolation:isolate;position:relative;min-width:0;display:grid;gap:20px;align-content:start}
+.post-grid article:has(picture){grid-template-rows:auto 1fr}
+.post-grid article header{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.post-grid picture{display:block;overflow:hidden;border-radius:8px;background:var(--mist);aspect-ratio:3/2;width:100%}
+.post-grid picture img{width:100%;height:100%;object-fit:cover}
+.post-grid article h2{color:var(--navy);font-size:clamp(19px,1.8vw,23px);line-height:1.32;margin:0;text-wrap:pretty;overflow-wrap:anywhere}
+.post-grid .entry-title a{color:inherit;text-decoration:none}
+.post-grid .entry-title a::after{content:"";position:absolute;inset:0;z-index:1}
+.post-grid article:focus-within{outline:3px solid var(--accent);outline-offset:6px;border-radius:5px}
+.post-grid time{display:block;margin:.55rem 0 .9rem;color:#546476;font-size:.84rem}
+.post-grid article p{margin:0 0 1.1rem;line-height:1.72;font-size:.96rem;color:var(--ink);overflow-wrap:anywhere;display:-webkit-box;overflow:hidden;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.post-grid .read-on{font-size:.92rem;color:var(--accent);font-weight:600;margin-top:auto}
+.post-grid .read-on svg{width:19px;height:19px}
+.post-grid article:is(:hover,:focus-within) a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.mu-blog .pages{justify-content:center;margin-top:clamp(36px,4vw,60px);gap:6px}
+.mu-blog .pages:empty{display:none}
+.mu-blog .pages :is(a,span){display:grid;place-items:center;min-width:40px;height:42px;padding-inline:8px;border-radius:5px;text-decoration:none;color:var(--accent);font-size:.96rem;font-weight:600}
+.mu-blog .pages a:hover{background:var(--mist)}
+.mu-blog .pages [aria-current]{background:var(--navy);color:white}
+
+/* A kiemelést a sorrend határozza meg, így a szerkesztőben rögzített cikk is előre kerülhet. */
+.post-grid.related,.post-grid.archive:has(article:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.mu-blog .post-grid{margin-top:clamp(30px,4vw,60px);row-gap:clamp(40px,4.2vw,60px)}
+.mu-blog .post-grid time{order:-1;margin:0 0 .55rem;display:flex;align-items:center;gap:12px}
+.mu-blog .post-grid time::before{content:"";width:28px;height:2px;background:var(--orange)}
+.mu-blog .post-grid .read-on{color:var(--mu-secondary)}
+.mu-blog .post-grid h2{margin-bottom:.75rem}
+.mu-blog :is(.blog article:first-child,.archive article:only-child){grid-column:1/-1;align-items:center}
+.mu-blog :is(.blog article:first-child,.archive article:only-child) h2{font:700 clamp(25px,2.65vw,38px)/1.3 var(--serif);text-wrap:balance;margin-bottom:1rem}
+.mu-blog :is(.blog article:first-child,.archive article:only-child) p{display:block;font-size:1rem}
+.mu-blog :is(.blog article:first-child,.archive article:only-child) .read-on{font-size:1rem}
+@media(min-width:721px){
+  .mu-blog :is(.blog article:first-child,.archive article:only-child):has(picture){
+    grid-template-columns:minmax(0,54fr) minmax(0,46fr);grid-template-rows:auto;gap:0;background:var(--mist)
+  }
+  .mu-blog :is(.blog article:first-child,.archive article:only-child):has(picture) header{padding:clamp(26px,3.6vw,52px)}
+  .mu-blog :is(.blog article:first-child,.archive article:only-child) picture{height:100%;border-radius:0;min-width:0}
 }
-.inq h2{font-size:clamp(24px,2.25vw,33px);line-height:1.3}
-.inq .copy :is(p,ul,ol):last-child{margin-bottom:0}
-.inq .folds{width:100%;margin:0;background:transparent}
-.inq .folds details{padding:0}
-.inq .folds summary{padding:17px 0}
-.inq .folds details>div{font-size:15px}
-.inq .copy+.copy{margin-top:22px}
+.mu-related.wrap{padding-top:0;max-width:1010px}
+.mu-related>h2{font-size:clamp(23px,2.6vw,32px);margin:0 0 28px;color:var(--navy)}
+.mu-related:has(.post-grid:empty){display:none}
 
-/* Közvetlenül elérhető árak és kétféle kapcsolatfelvétel. */
-.inq-lead{max-width:740px;margin-inline:auto}
-.inq-lead h2{font-size:clamp(17px,1.4vw,20px);line-height:1.48;color:inherit;text-wrap:balance}
-.inq-lead p{max-width:610px;margin-inline:auto;text-wrap:pretty}
-.inq-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 16px;margin-top:24px}
-.inq-actions .action,.inq-hero .action,.inq-invite .action{border-radius:100px}
-.inq-actions .action[href^="tel"]{gap:9px}
-.inq-actions .action[href^="tel"] svg{width:18px}
-.inq-entry .inq-order{display:contents}
-.inq-entry .inq-form{grid-area:1/1/3/2}
-.inq-rates{grid-column:2}
-.inq-rates h2{font-size:clamp(20px,1.65vw,24px)}
-.inq-rates>.copy ul{list-style:none;padding:0;margin:18px 0}
-.inq-rates>.copy li{display:flex;align-items:baseline;justify-content:space-between;gap:3px 14px;flex-wrap:wrap;margin:0;padding:5px 0}
-.inq-rates>.copy strong{color:var(--navy)}
-.inq-rates>.copy li strong{font:700 19px/1.45 var(--sans);white-space:nowrap}
-.inq-rates .folds{margin-top:20px}
-.inq-rates summary{font-size:15px}
-.inq-order .inq-grid,.inq-entry{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:32px clamp(36px,5vw,76px);padding-top:clamp(42px,4.2vw,66px)}
-.inq-entry{grid-template-rows:auto 1fr}
-.inq-form>.copy{margin-bottom:22px}
-.inq-help{font-size:15px}
-.inq-call{background:var(--mist);padding:clamp(22px,2.35vw,36px);margin-bottom:30px;border-top:3px solid var(--blue)}
-.inq-call h2{font-size:clamp(20px,1.6vw,24px)}
-.inq-call :is(h3,h4),.inq-call h3+p,.inq-help .copy h4{font-size:15px;line-height:1.65;letter-spacing:0;margin-bottom:0}
-.inq-call h3,.inq-call h3 strong{font-size:13px;font-weight:400}
-.inq-call h3{padding-top:16px;border-top:1px solid var(--rule)}
-.inq-call :is(h3+p,h4){margin-top:14px}
-.inq-call a[href^="tel:"]{font-size:20px;color:var(--blue);font-weight:600}
-.inq-call a{display:inline-block;margin-bottom:6px;max-width:100%}
-.inq-help .copy+.folds{margin-top:26px}
-.inq-help .folds+.copy{margin-top:32px}
-.inq-help img{width:100%;border-radius:4px}
-.inq-process .inq-grid,.inq-faq .inq-grid,.inq-address .inq-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
-.inq-process ol{margin:0;padding:0;list-style:none}
-.inq-process li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px}
-.inq-process li+li{border-top:1px solid var(--rule);padding-top:23px;margin-top:23px}
-.inq-process picture{margin-top:32px}
-.inq-process img{width:100%;aspect-ratio:1.62;object-fit:cover;border-radius:4px}
-.inq-process li>span{font:500 30px/1.15 var(--serif);color:var(--accent)}
-.inq-process h3{font-size:clamp(18px,1.4vw,20px);line-height:1.45;margin-bottom:7px}
-.inq-address .contact-form{margin:0;font:inherit;border-radius:4px}
-.inq-address .copy p:first-of-type strong{display:block;color:var(--navy);margin-top:16px}
-.inq-address .copy p:first-of-type strong:first-child{font-size:18px}
-.inq-address .copy br{display:block;content:"";margin-bottom:14px}
-.inq-address picture img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:4px;margin-top:24px}
-
-/* A kampány saját fejlécében a közvetlen telefonszám is megmarad. */
-.inq-header,.inq-cta{background:var(--navy);color:white}
-.inq-header .wrap,.inq-cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.inq-header .wrap{padding-block:15px}
-.inq-header img{width:150px;filter:brightness(0) invert(1)}
-.inq-header .copy{font-size:14px;text-align:right}
-.inq-header a,.inq-cta h2{color:inherit}
-.inq-header strong{font-weight:500}
-.inq-hero .mu-scene img{object-position:center 73%}
-.inq-hero .mu-headline .copy{margin:0 auto 26px;max-width:740px;text-wrap:balance}
-.inq-uses .copy>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 6%;font-size:15px;padding-block:32px}
-.inq-uses p{margin:0}
-.inq-uses strong{display:block;color:var(--navy);font-size:17px}
-.inq-proof .inq-grid{align-items:center}
-.inq-proof img{border-radius:4px;object-fit:cover;width:100%;aspect-ratio:1.16}
-.inq-cta .wrap{padding-block:clamp(38px,4vw,64px)}
-.inq-cta .wrap>div{max-width:720px}
-.inq-cta .action{flex-shrink:0}
-
-/* A könyv és a feliratkozási feltételek az űrlap megnyitása előtt olvashatók. */
-.inq-book .mu-headline{display:grid;align-items:center;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:24px 4%;text-align:left;max-width:980px}
-.inq-book .mu-headline h1{margin-inline:0;text-align:left}
-.inq-preview{display:contents}
-.inq-preview img{max-width:100%;width:218px;margin:auto;filter:drop-shadow(8px 18px 17px #04122675)}
-.inq-preview .folds{grid-column:1/-1;max-width:none;border-bottom:0;border-color:#ffffff75}
-.inq-preview .folds summary,.inq-preview details[open] summary{color:white;justify-content:start;padding-bottom:0}
-.inq-preview details[open] summary{padding-bottom:18px}
-.inq-preview .folds summary:hover,.inq-preview summary svg,.inq-preview .folds li::marker{color:#ffb48e}
-.inq-preview details>div{max-width:76ch}
-.inq-invite{max-width:49ch;font-size:clamp(17px,1.4vw,20px)}
-.inq-invite .action{margin-top:26px}
-.inq-signup .inq-grid{grid-template-columns:minmax(0,1.36fr) minmax(0,1fr)}
-.inq-signup .copy h3:not(:first-child){margin-top:0;font-size:19px;line-height:1.55;margin-bottom:24px}
-.inq-gate{padding:clamp(20px,2.3vw,34px);background:var(--mist);border-top:3px solid var(--blue)}
-.inq-gate .mu-news-gate{margin-bottom:0}
-
-@media(max-width:980px){
- .inq-order .inq-grid,.inq-entry{grid-template-columns:minmax(0,1fr);max-width:760px}
- .inq-entry .inq-form,.inq-rates{grid-area:auto}
- .inq-entry{grid-template-rows:auto}
- .inq-rates>.copy ul{display:flex;gap:14px 8%;flex-wrap:wrap}
- .inq-rates .folds{margin-top:0}
- .inq-help .folds+.copy img{max-height:300px;object-fit:cover}
- .inq-rates>.copy li{display:block}
- .inq-rates>.copy li strong{display:block}
- .inq-book .mu-headline h1{font-size:clamp(30px,4.9vw,42px)}
+/* A dátum a szerkeszthető törzs kezdőjelzője. A fejléc háttere a rácson
+   belül követi a címet és a kiemelt kép tényleges oldalarányát. */
+.mu-post{display:grid;--paper:#fff;--gutter:max(4.5%,(100% - 1140px)/2);grid-template-columns:var(--gutter) 1fr var(--gutter);isolation:isolate}
+.mu-post::before{content:"";grid-area:1/1/4/-1;background:var(--navy);z-index:-1}
+.mu-post>*{grid-column:2/-2;min-width:0}
+.mu-post>.mu-blog-back{grid-row:1;align-self:end;margin-top:clamp(28px,4vw,60px)}
+.mu-post>h1{grid-row:2;align-self:center;color:white;font:700 clamp(26px,3.1vw,44px)/1.28 var(--serif);margin:0;text-wrap:balance}
+.mu-post>.post-date{grid-row:3;align-self:start;color:#d9e3f2;font-size:.9rem;margin:22px 0 clamp(28px,4vw,60px)}
+.mu-post>.post-date span{color:white;font-weight:600}
+.mu-post>.post-date span+time{padding-inline-start:12px;border-left:1px solid #91a6c2}
+.mu-post>picture{grid-column:1/-1;background:var(--mist)}
+.mu-post>picture img{width:100%;height:auto}
+.mu-post>:is(.rich-body,.mu-post-credit,.tag-list,.discussion){max-width:730px;width:100%;margin-inline:auto}
+.mu-post-credit{text-align:center;color:#57687c;font-size:.86rem;line-height:1.55}
+.mu-post-credit a,.mu-post .rich-body .rich-link:not(.rich-button){color:var(--accent);text-underline-offset:.18em}
+.mu-post-credit p{margin:10px 0 0}
+.mu-post-credit audio{width:100%;max-width:730px;display:block;margin:30px auto 0}
+@media(min-width:861px){
+  .mu-post:has(>picture){grid-template-columns:var(--gutter) minmax(0,1fr) clamp(36px,4vw,62px) minmax(0,1fr) var(--gutter)}
+  .mu-post:has(>picture)>:is(.mu-blog-back,h1,.post-date){grid-column:2}
+  .mu-post:has(>picture)::before{background:linear-gradient(to bottom,var(--navy) calc(100% - 28px),transparent 0)}
+  .mu-post:has(>picture)>.post-date{margin-bottom:clamp(65px,6vw,90px)}
+  .mu-post>picture{grid-area:1/4/4/5;align-self:end;margin-top:clamp(32px,4vw,56px);background:white}
+  .mu-post>picture img{max-height:480px;object-fit:contain}
+  .mu-post:has(>picture) .mu-post-credit{display:contents}
+  .mu-post-credit>*{grid-column:2/-2;min-width:0}
+  .mu-post-credit>p:first-child{grid-column:4}
 }
-@media(max-width:760px){
- .inq .inq-grid,.inq-entry{grid-template-columns:minmax(0,1fr);gap:32px;padding-block:42px}
- .inq .inq-grid{align-items:start}
- .inq-rates>.copy ul{gap:4px 16px;justify-content:space-between;font-size:14px}
- .inq-rates>.copy li strong{font-size:17px}
- .inq-actions{margin-top:20px}
- .inq-actions .action{width:100%;max-width:290px}
- .inq-header .wrap{flex-direction:column;gap:10px}
- .inq-header img{width:112px}
- .inq-header .copy{font-size:13px;text-align:center}
- .inq-uses .copy>div{display:block;padding-block:18px}
- .inq-uses p+p{margin-top:15px}
- .inq-uses strong{display:inline}
- .inq-proof img{height:auto;aspect-ratio:1.56}
- .inq-cta .wrap{flex-direction:column;align-items:flex-start}
- .inq-process li{gap:14px}
- .inq-book .mu-headline{grid-template-columns:minmax(0,1fr);text-align:center}
- .inq-book .mu-headline h1{text-align:center;margin-inline:auto}
- .inq-book .inq-invite{margin-inline:auto}
- .inq-preview img{width:146px}
- .inq-signup .inq-gate{grid-row:1}
+.mu-post .rich-body{color:var(--ink);font-size:clamp(16px,1.32vw,17px);line-height:1.85;padding-block:0;margin-block:clamp(32px,3.8vw,54px) 25px}
+.mu-post .rich-body :is(h2,h3,h4){line-height:1.36;text-wrap:pretty;color:var(--navy);margin:1.65em 0 .7em;scroll-margin-top:18px}
+.mu-post .rich-body h2{font:700 clamp(22px,2.15vw,29px)/1.36 var(--serif)}
+.mu-post .rich-body h2:not(.rich-center,.rich-right){text-align:left}
+.mu-post .rich-body h3{font-size:clamp(19px,1.75vw,23px)}
+.mu-post .rich-body p{margin:0 0 1.2em}
+.mu-post .rich-body>:is(.rich-contents + p,p:first-child){font-size:clamp(17px,1.48vw,20px);line-height:1.75;color:var(--navy);text-wrap:pretty}
+.mu-post .rich-body>:first-child{margin-top:0}
+.mu-post .rich-body :is(ul,ol){padding-left:1.5em;margin-block:1em}
+.mu-post .rich-body li+li{margin-top:.4em}
+.mu-post .rich-body li::marker{color:var(--accent)}
+.mu-post .rich-body .rich-contents{padding:0 20px;margin:0 0 30px;background:var(--mist);border:0;border-left:3px solid var(--orange);border-radius:0}
+.mu-post .rich-contents summary{color:var(--navy);padding-block:15px}
+.mu-post .rich-contents summary::after{content:"";width:9px;height:9px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:4px}
+.mu-post .rich-contents[open] summary::after{transform:rotate(225deg)}
+.mu-post .rich-body .rich-contents ol{font-size:.94rem;margin:0;padding-bottom:18px}
+.mu-post .rich-body .rich-button{line-height:1.5;padding:.8rem 1.35rem}
+.mu-post .rich-body p:has(>.rich-button){text-align:center;margin-block:2rem}
+.mu-post .tag-list{font-size:.9rem;margin-bottom:8px;gap:6px 16px}
+.mu-post .tag-list.categories{padding-top:20px;border-top:1px solid var(--rule)}
+.mu-post .tag-list :is(a,span){display:inline-block;color:var(--ink);overflow-wrap:anywhere}
+.mu-post .tag-list a:hover{text-decoration:underline;color:var(--accent);text-underline-offset:.18em}
+
+/* Az eredeti szövegbe ágyazott ajánlatkérés elsőbbséget élvez szerkesztés után is. */
+.mu-post:has(.rich-body a:is([href^="/muszaki-bemutato/kapcsolat-arajanlatkeres"],[data-preview-target^="/muszaki-bemutato/kapcsolat-arajanlatkeres"])) .mu-blog-offer,
+.mu-blog-offer:not(:has(.action:is([href],[data-preview-target]))){display:none}
+.mu-blog-offer>.wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:clamp(30px,4vw,52px)}
+.mu-post>.mu-blog-offer{margin-top:36px}
+.mu-blog-offer h2{font-size:clamp(23px,2.1vw,30px);margin-bottom:.45em}
+.mu-blog-offer p{max-width:60ch;margin:0}
+.mu-blog-offer .action{flex-shrink:0}
+.mu-post .discussion{padding-top:clamp(34px,4vw,56px)}
+.mu-post .discussion h2{font-size:clamp(23px,2.1vw,30px)}
+.mu-post .discussion form{display:grid;gap:16px;justify-items:start}
+.mu-post .discussion form :is(h3,p){margin:0}
+.mu-post .discussion form p{font-size:.94rem}
+.mu-post .discussion label{width:100%;font-size:.92rem;font-weight:600;color:var(--navy)}
+.mu-post .discussion :is(input,textarea){display:block;width:100%;padding:10px 13px;border:1px solid #8491a0;border-radius:4px;margin-top:5px;font:400 1rem/1.6 var(--sans);color:var(--ink)}
+.mu-post .discussion textarea{resize:vertical}
+.mu-post .discussion button{padding:13px 20px;border-radius:4px;font-size:.94rem;font-weight:600}
+@media(prefers-reduced-motion:no-preference){
+  .post-grid picture img,.post-grid .read-on svg{transition:transform .35s ease}
+  .post-grid article:is(:hover,:focus-within) picture img{transform:scale(1.025)}
+  .post-grid article:is(:hover,:focus-within) .read-on svg{transform:translateX(4px)}
+}
+@media(max-width:960px){
+  .mu-blog .post-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mu-blog-offer>.wrap{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:720px){
+  .mu-blog .post-grid,.mu-blog .post-grid.archive:has(article:nth-child(2):last-child),.post-grid:is(.home,.related){grid-template-columns:minmax(0,1fr)}
+  .post-grid:is(.home,.related){row-gap:36px}
+  .mu-blog .post-grid{row-gap:24px}
+  .mu-blog .post-grid article+article{padding-top:24px;border-top:1px solid var(--rule)}
+  .mu-blog .post-grid article+article:has(picture){grid-template-columns:30% minmax(0,1fr);grid-template-rows:auto;gap:4%}
+  .mu-blog .post-grid article+article picture{aspect-ratio:1;border-radius:4px}
+  .mu-blog .post-grid article+article h2{font-size:clamp(16px,4vw,20px);margin-bottom:8px}
+  .mu-blog .post-grid article+article time{font-size:.77rem;gap:6px;margin-bottom:5px}
+  .mu-blog .post-grid article+article time::before{width:16px}
+  .mu-blog .post-grid article+article p{display:none}
+  .mu-blog .pages{gap:4px;row-gap:10px}
+  .mu-blog .pages :is(a,span){min-width:34px;padding-inline:6px;font-size:.88rem}
+  .mu-post>.post-date{align-items:flex-start;flex-direction:column;gap:4px}
+  .mu-post>.post-date span+time{border:none;padding:0}
 }
 
 :root{--mu-quote:#ce472c;--mu-quote-hover:#ab371f;--mu-secondary:#12765f;--mu-secondary-hover:#0d5f4c;--blue:#244f95;--blue-hover:#193e79}

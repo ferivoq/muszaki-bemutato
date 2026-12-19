@@ -3,6 +3,8 @@
 .mu-embed iframe,.mu-chat-dialog iframe{display:block;width:100%;border:0}
 .mu-embed iframe{max-height:none;border-radius:6px}
 .mu-embed [hidden],.mu-chat-dialog [hidden],button.mu-chat-open[hidden]{display:none!important}
+@media(min-width:761px){
+}
 .mu-news-gate{margin-bottom:20px;text-align:left}
 .mu-news-gate p{font-size:15px;line-height:1.55}
 button.mu-chat-open,button.mu-news-toggle,.mu-chat-dialog button{--mu-quote:#ce472c;--mu-quote-hover:#ab371f;--mu-secondary:#12765f;--mu-secondary-hover:#0d5f4c;font:inherit;font-weight:600;line-height:1.45;cursor:pointer;border:none;background:#15365b;color:#fff;padding:12px 19px;border-radius:5px;transition:background .16s}
