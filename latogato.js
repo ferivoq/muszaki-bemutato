@@ -110,10 +110,17 @@ if(gallery){
   let index=0;
   function show(n){
     index=(n+photos.length)%photos.length;
-    const img=dialog.querySelector('img');
-    img.src=photos[index].href;
-    img.alt=photos[index].querySelector('img').alt;
-    dialog.querySelector('p').textContent=photos[index].dataset.caption||img.alt;
+    const photo=photos[index];
+    const thumb=photo.querySelector('img');
+    const caption=dialog.querySelector('p');
+    // A nagy kép csak megnyitáskor kell. Lapozáskor a méret és a leírás is a kiválasztott képet kövesse.
+    const img=dialog.querySelector('img')||new Image();
+    img.width=Number(thumb.getAttribute('width'));
+    img.height=Number(thumb.getAttribute('height'));
+    img.alt=thumb.alt;
+    img.src=photo.href;
+    if(!img.isConnected)caption.before(img);
+    caption.textContent=photo.dataset.caption||img.alt;
   }
   photos.forEach((a,i)=>a.addEventListener('click',ev=>{ev.preventDefault();show(i);dialog.showModal();}));
   each('.lightbox .turn button',(b,i)=>b.onclick=()=>show(index+(i?1:-1)));
