@@ -1,4 +1,4 @@
-<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'sha256-KBrOf54sHc8XGb9bdXOVyqtBBMP04KCOqMT0grLE3z0=' 'sha256-ltaBkp4EvY+8qYRCAKJU37pfbVh4vkF2bl+KzD7PeWc='; "><meta name="viewport" content="width=device-width, initial-scale=1"><title>Könyvigénylés</title><style>body{display:flow-root;margin:0;font:16px/1.5 Arial,sans-serif}input,select,textarea,img,table{box-sizing:border-box;max-width:100%}</style></head><body><style>
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'sha256-KBrOf54sHc8XGb9bdXOVyqtBBMP04KCOqMT0grLE3z0=' 'sha256-LTpArX5HS1nQ1Dm6OEqpAvnChC0M/h4uxBVC+MKjhkw='; "><meta name="viewport" content="width=device-width, initial-scale=1"><title>Könyvigénylés</title><style>body{display:flow-root;margin:0;font:16px/1.5 Arial,sans-serif}input,select,textarea,img,table{box-sizing:border-box;max-width:100%}</style></head><body><style>
 .mu-form{--mu-quote:#ce472c;--mu-quote-hover:#ab371f;--mu-secondary:#12765f;--mu-secondary-hover:#0d5f4c;font:15px/1.55 Arial,sans-serif;background:#fff;color:#15365b;overflow-wrap:anywhere;box-sizing:border-box;padding:4px}
 .mu-form *{box-sizing:border-box;min-width:0}
 .mu-form h2{margin:0 0 12px;font-size:23px;line-height:1.24}
@@ -14,14 +14,23 @@
 .mu-form textarea{resize:vertical;min-height:110px}
 .mu-form input[type=checkbox]{width:17px;height:17px;margin:0 9px 0 0;vertical-align:middle;accent-color:#15365b}
 .mu-form :focus-visible{outline:2px solid #15365b;outline-offset:2px}
-.mu-form button,.mu-form summary{cursor:pointer;background:var(--mu-secondary);color:white;padding:11px 17px;border:none;border-radius:5px;width:fit-content;max-width:100%;font:600 14px/1.6 Arial,sans-serif;transition:background .15s}
-.mu-form button:enabled:hover,.mu-form summary:hover{background:var(--mu-secondary-hover)}
+.mu-form button{cursor:pointer;background:var(--mu-secondary);color:white;padding:11px 17px;border:none;border-radius:5px;width:fit-content;max-width:100%;font:600 14px/1.6 Arial,sans-serif;transition:background .15s}
+.mu-form button:enabled:hover{background:var(--mu-secondary-hover)}
 .mu-form button[data-remove]{background:#50667a}
 .mu-form button[data-remove]:hover{background:#354a60}
 .mu-form .mu-quote-submit{background:var(--mu-quote)}
 .mu-form button:disabled{cursor:not-allowed;outline:1px dashed white;outline-offset:-4px}
-.mu-form details{margin:0 0 17px}
+.mu-form .mu-optional{margin:0 0 17px}
+.mu-form .mu-hint{margin-bottom:0;font-size:14px}
 .mu-form details[open] summary{margin-bottom:20px}
+
+.mu-form summary,.rf .mu-details summary{cursor:pointer;padding:9px 0;color:#214b6c;font:600 15px/1.5 Arial,sans-serif}
+.mu-form summary:focus-visible,.rf .mu-details summary:focus-visible{outline:2px solid #15365b;outline-offset:2px}
+.mu-details{border-block:1px solid #c8d6e0;margin:0 0 16px}
+.mu-details summary:hover{color:#15365b}
+.mu-form .mu-optional summary,.rf .rf-data-request button.rf-retry{background:transparent;color:#24547a;text-decoration:underline;text-underline-offset:3px;padding:8px 0;font:600 15px/1.5 Arial,sans-serif;border:0}
+.mu-form .mu-optional summary:hover,.rf .rf-data-request button.rf-retry:enabled:hover{color:#15365b;text-decoration-thickness:2px}
+
 .mu-form fieldset{margin:15px 0;padding:16px;border:1px solid #c8d6e0;border-radius:6px}
 .mu-form h3{margin:13px 0 8px}
 .mu-form .check a{display:inline-block;margin-left:4px}
@@ -40,6 +49,29 @@
   },true);
 })();</script><script>(function previewBehavior(){
   document.addEventListener('submit',event=>event.preventDefault());
+  // Az előnézetben is csak a céges ügyféltől kérjük a cég adatait.
+  // Az adatbekérő azonos nevű tételmezői ettől függetlenek.
+  const type=document.querySelector('.mu-details [name=customer_type]');
+  if(type){
+    const company=['company_name','tax_number','position','county','postal_code','city','street_address'].map(key=>{
+      const field=type.closest('.mu-details').querySelector('[name="'+key+'"]');
+      return {field,required:field.required};
+    });
+    const update=()=>{
+      const show=type.value==='Cég';
+      for(const {field,required} of company){
+        field.closest('label').hidden=!show;
+        field.disabled=!show;
+        field.required=show&&required;
+      }
+    };
+    type.addEventListener('change',update);
+    update();
+  }
+  document.addEventListener('invalid',event=>{
+    const details=event.target.closest('details');
+    if(details)details.open=true;
+  },true);
   for(const add of document.querySelectorAll('[data-add]')){
     const list=add.previousElementSibling;
     add.onclick=()=>{

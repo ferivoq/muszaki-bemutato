@@ -155,16 +155,17 @@ if(lift){
 
 const banner=$('[data-cookie-banner]');
 const video=$('[data-video]');
+// A korábbi választás az e-mail-hivatkozások mérésére még nem vonatkozott.
 const key='mu-demo-video-v1';
 let choice;
 function readChoice(){
   try{
     const c=JSON.parse(localStorage.getItem(key));
-    if(c?.expires>Date.now()&&
+    if(Number.isSafeInteger(c?.expires)&&c.expires>Date.now()&&
       typeof c.video==='boolean')return c;
   }catch{}
 }
-function apply(next){
+function apply(next,manual=false){
   choice=next;
   if(video){
     video.querySelector('span b').textContent=choice?.video?'Videó lejátszása':'Lejátszás a YouTube engedélyezésével';
@@ -176,6 +177,11 @@ function apply(next){
 }
 function options(){
   banner.querySelector('[name=video]').checked=!!choice?.video;
+}
+function refresh(){
+  apply(readChoice());
+  if(!choice)banner.hidden=false;
+  options();
 }
 if(banner){
   apply(readChoice());
@@ -191,13 +197,8 @@ if(banner){
     const next={video:enabled('video'),expires:Date.now()+180*86400000};
     try{localStorage.setItem(key,JSON.stringify(next));}catch{}
     banner.hidden=true;
-    apply(next);
+    apply(next,true);
   }));
-  function refresh(){
-    apply(readChoice());
-    if(!choice)banner.hidden=false;
-    options();
-  }
   addEventListener('storage',e=>{if(e.key===key||e.key===null)refresh();});
   addEventListener('pageshow',e=>{if(e.persisted)refresh();});
 }
