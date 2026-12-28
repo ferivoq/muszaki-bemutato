@@ -341,7 +341,8 @@ body:has([aria-controls=menu][aria-expanded=true]) .back-top{display:none}
 .post-grid .entry-title a::after{content:"";position:absolute;inset:0;z-index:1}
 .post-grid article:focus-within{outline:3px solid var(--accent);outline-offset:6px;border-radius:5px}
 .post-grid time{display:block;margin:.55rem 0 .9rem;color:#546476;font-size:.84rem}
-.post-grid article p{margin:0 0 1.1rem;line-height:1.72;font-size:.96rem;color:var(--ink);overflow-wrap:anywhere;display:-webkit-box;overflow:hidden;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.post-grid article p{margin:0 0 1.1rem;line-height:1.72;font-size:.96rem;color:var(--ink);overflow-wrap:anywhere}
+.post-grid:not(.blog) article p{display:-webkit-box;overflow:hidden;-webkit-line-clamp:3;-webkit-box-orient:vertical}
 .post-grid .read-on{font-size:.92rem;color:var(--accent);font-weight:600;margin-top:auto}
 .post-grid .read-on svg{width:19px;height:19px}
 .post-grid article:is(:hover,:focus-within) a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
@@ -457,12 +458,12 @@ body:has([aria-controls=menu][aria-expanded=true]) .back-top{display:none}
   .post-grid:is(.home,.related){row-gap:36px}
   .mu-blog .post-grid{row-gap:24px}
   .mu-blog .post-grid article+article{padding-top:24px;border-top:1px solid var(--rule)}
-  .mu-blog .post-grid article+article:has(picture){grid-template-columns:30% minmax(0,1fr);grid-template-rows:auto;gap:4%}
-  .mu-blog .post-grid article+article picture{aspect-ratio:1;border-radius:4px}
-  .mu-blog .post-grid article+article h2{font-size:clamp(16px,4vw,20px);margin-bottom:8px}
-  .mu-blog .post-grid article+article time{font-size:.77rem;gap:6px;margin-bottom:5px}
-  .mu-blog .post-grid article+article time::before{width:16px}
-  .mu-blog .post-grid article+article p{display:none}
+  .mu-blog .post-grid.archive article+article:has(picture){grid-template-columns:30% minmax(0,1fr);grid-template-rows:auto;gap:4%}
+  .mu-blog .post-grid.archive article+article picture{aspect-ratio:1;border-radius:4px}
+  .mu-blog .post-grid.archive article+article h2{font-size:clamp(16px,4vw,20px);margin-bottom:8px}
+  .mu-blog .post-grid.archive article+article time{font-size:.77rem;gap:6px;margin-bottom:5px}
+  .mu-blog .post-grid.archive article+article time::before{width:16px}
+  .mu-blog .post-grid.archive article+article p{display:none}
   .mu-blog .pages{gap:4px;row-gap:10px}
   .mu-blog .pages :is(a,span){min-width:34px;padding-inline:6px;font-size:.88rem}
   .mu-post>.post-date{align-items:flex-start;flex-direction:column;gap:4px}
