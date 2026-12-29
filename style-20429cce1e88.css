@@ -345,9 +345,16 @@ body:has([aria-controls=menu][aria-expanded=true]) .back-top{display:none}
 .inq-actions .action,.inq-hero .action,.inq-invite .action{border-radius:100px}
 .inq-actions .action[href^="tel"]{gap:9px}
 .inq-actions .action[href^="tel"] svg{width:18px}
-.inq-entry .inq-order{display:contents}
-.inq-entry .inq-form{grid-area:1/1/3/2}
-.inq-rates{grid-column:2}
+/* Ha a díjakat és az ajánlatkérőt külön helyre húzzák, mindkettő
+   önálló szakasz lesz. A helyükre kerülő elem is a saját rácsát használja. */
+.inq-rates{width:min(760px,91%);margin-inline:auto;padding-block:var(--pad)}
+.inq-entry:not(:has(.inq-order):has(.inq-rates)){display:contents}
+.inq-entry:has(.inq-order) .inq-rates{width:auto;margin:0;padding:0;grid-column:2}
+.inq-entry:has(.inq-rates) .inq-order,.inq-entry:has(.inq-rates) .inq-order>.inq-grid{display:contents}
+.inq-entry:has(.inq-rates):has(.inq-order)>.vb-section,
+.inq-entry:has(.inq-rates):has(.inq-order)>.vb-section>.vb-node>.vb-columns{display:contents}
+.inq-entry:has(.inq-rates):has(.inq-order)>.vb-section>.vb-node{display:var(--vb-hidden,contents)}
+.inq-entry:has(.inq-rates) .inq-form{grid-area:1/1/3/2}
 .inq-rates h2{font-size:clamp(20px,1.65vw,24px)}
 .inq-rates>.copy ul{list-style:none;padding:0;margin:18px 0}
 .inq-rates>.copy li{display:flex;align-items:baseline;justify-content:space-between;gap:3px 14px;flex-wrap:wrap;margin:0;padding:5px 0}
@@ -426,7 +433,7 @@ body:has([aria-controls=menu][aria-expanded=true]) .back-top{display:none}
 
 @media(max-width:980px){
  .inq-order .inq-grid,.inq-entry{grid-template-columns:minmax(0,1fr);max-width:760px}
- .inq-entry .inq-form,.inq-rates{grid-area:auto}
+ .inq-entry:has(.inq-rates) .inq-form,.inq-entry:has(.inq-order) .inq-rates{grid-area:auto}
  .inq-entry{grid-template-rows:auto}
  .inq-rates>.copy ul{display:flex;gap:14px 8%;flex-wrap:wrap}
  .inq-rates .folds{margin-top:0}

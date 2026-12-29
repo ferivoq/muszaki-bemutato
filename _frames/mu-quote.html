@@ -1,0 +1,52 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'sha256-KBrOf54sHc8XGb9bdXOVyqtBBMP04KCOqMT0grLE3z0=' 'sha256-G6raNY0F0e7P3puEKhIweQkx74DbqOssvlRhX9cUnHg=' 'sha256-4hsnuwW8vkRbp3z4pCpYwIthAuxszCXbD+1XAnDBkY4=' https://system.ertekbecslunk.hu/forms.js; style-src 'unsafe-inline'; img-src data: https://system.ertekbecslunk.hu; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Műszaki eszköz árajánlatkérés</title><style>body{display:flow-root;margin:0;font:16px/1.5 Arial,sans-serif}input,select,textarea,img,table{box-sizing:border-box;max-width:100%}</style></head><body><div data-retkoz-form-embed data-options="{&quot;backend&quot;:&quot;https://system.ertekbecslunk.hu&quot;,&quot;id&quot;:&quot;muszaki-eszkoz-ajanlatkeres&quot;,&quot;styling&quot;:&quot;central&quot;,&quot;debug&quot;:false,&quot;preview&quot;:false}" lang="hu"></div><script>(function resize(){
+  new ResizeObserver(()=>{
+    // Betöltéskor a szolgáltató először csak egy keskeny folyamatjelzőt ad.
+    // Annak magasságára ne csukjuk össze az űrlap előre lefoglalt helyét.
+    if(document.querySelector('[data-retkoz-form-host]')?.shadowRoot?.querySelector('.rf-loading'))return;
+    parent.postMessage({type:'technical-height',height:document.body.offsetHeight},'*');
+  }).observe(document.body);
+  window.addEventListener('error',event=>{
+    if(event.target instanceof HTMLScriptElement)parent.postMessage({type:'technical-error'},'*');
+  },true);
+})();</script><script>(function client(){
+  window.fetch=(url,options={})=>new Promise((resolve,reject)=>{
+    const {port1,port2}=new MessageChannel();
+    const abort=()=>{
+      port1.postMessage('abort');
+      port1.close();
+      reject(new DOMException('Megszakítva','AbortError'));
+    };
+    if(options.signal?.aborted)return abort();
+    options.signal?.addEventListener('abort',abort,{once:true});
+    port1.onmessage=({data})=>{
+      port1.close();
+      options.signal?.removeEventListener('abort',abort);
+      if(!data)return reject(new TypeError('Nem sikerült kapcsolódni.'));
+      try{
+        resolve(new Response(data.body,{status:data.status,headers:{'content-type':data.contentType||'application/json'}}));
+      }catch(error){reject(error);}
+    };
+    parent.postMessage({
+      type:'technical-fetch',url,method:options.method||'GET',body:options.body,
+      authorization:new Headers(options.headers).get('authorization')
+    },'*',[port2]);
+  });
+})();</script><script>(function loadClient(backend,chatbot){
+  // A külön megnyitott keret nem indíthat szolgáltatást a tárhely nevében.
+  if(parent===window||window.origin!=='null')return;
+  const file=document.createElement('script');
+  const failed=()=>parent.postMessage({type:'technical-error'},'*');
+  file.src=backend+(chatbot?'/widget.js':'/forms.js');
+  file.referrerPolicy='no-referrer';
+  file.onerror=failed;
+  if(chatbot)file.onload=()=>{
+    const host=document.getElementById('technical-chat');
+    if(!window.CompanyChatbot)return failed();
+    if(/^#[a-z0-9][a-z0-9-]{2,63}$/.test(location.hash))chatbot=location.hash.slice(1);
+    window.CompanyChatbot.mount(host,{backend,chatbot,mode:'inline',position:'right',icon:'chat',mobile:'show'});
+    const style=document.createElement('style');
+    style.textContent='.panel.inline{height:100dvh;max-height:none}';
+    host.shadowRoot?.append(style);
+  };
+  document.head.append(file);
+})("https://system.ertekbecslunk.hu");</script></body></html>
